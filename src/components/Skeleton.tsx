@@ -84,17 +84,16 @@ export function HomeSkeleton() {
             <Sk w={132} h={10} />
             <Sk w={102} h={10} />
           </div>
-          <div className="hero-skeleton-name" aria-hidden="true">
-            <Sk w="34vw" h="14vw" r={18} />
-            <Sk w="43vw" h="14vw" r={18} />
-          </div>
           <div className="hero-copy">
-            <Sk w={260} h={12} style={{ marginBottom: 18 }} />
-            <Sk w={340} h={18} style={{ marginBottom: 30 }} />
+            <Sk w={260} h={12} style={{ marginBottom: 26 }} />
+            <div className="hero-skeleton-name" aria-hidden="true">
+              <Sk w="min(64vw, 900px)" h="clamp(64px, 9.5vw, 160px)" r={10} />
+            </div>
+            <Sk w={340} h={18} style={{ margin: '30px 0 34px' }} />
             <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
-              <Sk w={104} h={36} r={8} />
-              <Sk w={92} h={36} r={8} />
-              <Sk w={92} h={36} r={8} />
+              <Sk w={112} h={42} r={6} />
+              <Sk w={80} h={42} r={6} />
+              <Sk w={80} h={42} r={6} />
             </div>
           </div>
           <div className="hero-bottomline">

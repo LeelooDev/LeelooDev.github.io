@@ -1,13 +1,17 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { cloudflare } from '@cloudflare/vite-plugin'
 
-// 站点部署在 GitHub 用户站根路径（LeelooDev.github.io），所以 base 保持 '/'，
-// 文章路由和 /images 图片路径都无需仓库名前缀。
-export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [react()],
-  build: {
-    // 客户端产物进 dist（最终发布目录），SSR 产物进 dist-ssr（只给 prerender 脚本用）。
-    outDir: isSsrBuild ? 'dist-ssr' : 'dist',
-    emptyOutDir: true,
-  },
-}))
+// 客户端在 CF_BUILD=1（pnpm build:cf / deploy:cf）时启用 cloudflare() 生成 .cloudflare/output；
+// 普通 pnpm build / GitHub Pages 构建输出到 dist，SSR 构建输出到 dist-ssr 供 prerender 使用。
+export default defineConfig(({ isSsrBuild }) => {
+  const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env
+  const useCloudflare = !isSsrBuild && env?.CF_BUILD === '1'
+  return {
+    plugins: useCloudflare ? [react(), cloudflare()] : [react()],
+    build: {
+      outDir: isSsrBuild ? 'dist-ssr' : 'dist',
+      emptyOutDir: true,
+    },
+  }
+})

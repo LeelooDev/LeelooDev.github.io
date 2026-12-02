@@ -5,7 +5,8 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const DIST = join(ROOT, 'dist')
+const outArg = process.argv.find((arg) => arg.startsWith('--out='))
+const DIST = outArg ? resolve(ROOT, outArg.slice('--out='.length)) : join(ROOT, 'dist')
 
 const { render, allRoutes, POSTS, SETTINGS } = await import(join(ROOT, 'dist-ssr', 'entry-server.js'))
 
