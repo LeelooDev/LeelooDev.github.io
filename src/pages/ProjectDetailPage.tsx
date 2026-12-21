@@ -5,7 +5,7 @@ import { useI18n } from '../i18n'
 import { parseProjectDescription, useProfile } from '../lib'
 
 export function ProjectDetailPage() {
-  const { lang, t } = useI18n()
+  const { t } = useI18n()
   const { index = '' } = useParams()
   const profile = useProfile()
 
@@ -21,8 +21,6 @@ export function ProjectDetailPage() {
   const highlight = sections.find((section) => /亮点|highlight/i.test(section.title))
   const overview = sections.find((section) => /概述|描述|overview|summary/i.test(section.title)) ?? sections[0]
   const mainSections = sections.filter((section) => section !== highlight && section !== overview)
-  const techCount = lang === 'zh' ? `${project.tech.length} 项核心技术` : `${project.tech.length} core technologies`
-
   return (
     <div className="page">
       <div className="section" style={{ paddingTop: 48 }}>
@@ -35,35 +33,14 @@ export function ProjectDetailPage() {
         <h1 className="project-detail-title">{project.name}</h1>
         {overview?.text ? <div className="project-detail-lead">{overview.text}</div> : null}
 
-        <div className="project-meta-card">
-          <div>
-            <div className="project-meta-label">{t('roleLabel')}</div>
-            <div className="project-meta-value">{project.role}</div>
-          </div>
-          {project.period ? (
-            <div>
-              <div className="project-meta-label">{t('periodLabel')}</div>
-              <div className="project-meta-value">{project.period}</div>
-            </div>
-          ) : null}
-          <div>
-            <div className="project-meta-label">{t('stackLabel')}</div>
-            <div className="project-meta-value">{techCount}</div>
-          </div>
-          {project.link ? (
-            <div className="project-meta-action">
-              <a className="btn-outline" href={project.link} target="_blank" rel="noreferrer">{t('projectRepo')}</a>
-            </div>
-          ) : null}
-        </div>
-
-        <div className="project-banner">
+        <figure className="project-banner">
           {project.coverUrl ? (
             <img src={project.coverUrl} alt={`${project.name} ${t('projectShot')}`} />
           ) : (
             <ProjectCover project={project} index={projectIndex} />
           )}
-        </div>
+          {project.coverCaption && <figcaption>{project.coverCaption}</figcaption>}
+        </figure>
 
         <div className="project-detail-layout">
           <div className="project-detail-main">
@@ -87,7 +64,7 @@ export function ProjectDetailPage() {
               <section>
                 <div className="project-block-label">{highlight.title}</div>
                 <div className="project-highlight">
-                  <div className="project-highlight-label">Highlight</div>
+
                   <div>{highlight.text}</div>
                 </div>
               </section>
@@ -95,6 +72,7 @@ export function ProjectDetailPage() {
           </div>
 
           <aside className="project-detail-side">
+            {project.link && <p><a className="btn-outline" href={project.link} target="_blank" rel="noreferrer">{t('projectRepo')}</a></p>}
             <div className="project-block-label">{t('stackLabel')}</div>
             <div className="tag-row" style={{ marginBottom: 0 }}>
               {project.tech.map((tech) => (

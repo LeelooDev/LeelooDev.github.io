@@ -112,11 +112,8 @@ export function SiteLayout() {
           >
             {mobileNavOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
-          <NavLink className="brand" to="/">
+          <NavLink className="brand" to="/" aria-label={siteName}>
             <BrandMark />
-            <span className="brand-text">
-              <span className="brand-name">{siteName}</span>
-            </span>
           </NavLink>
           <nav className={`nav-links${mobileNavOpen ? ' is-open' : ''}`} aria-label={t('mainNav')}>
             {NAV_ITEMS.map(({ to, key, end }) => (

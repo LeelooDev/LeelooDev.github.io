@@ -1,19 +1,21 @@
-// 浏览器入口：接管预渲染好的 HTML。用 hydrateRoot 而不是 createRoot，
-// 这样首屏文字不会被重新挂载时清空再重画。
+// 预渲染页面复用已有 DOM，开发环境的空容器直接挂载。
 import { StrictMode } from 'react'
-import { hydrateRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { App } from './App'
 import { LanguageProvider } from './i18n'
 import './styles.css'
 
-hydrateRoot(
-  document.getElementById('root')!,
+const root = document.getElementById('root')!
+const app = (
   <StrictMode>
     <LanguageProvider>
       <BrowserRouter>
         <App />
       </BrowserRouter>
     </LanguageProvider>
-  </StrictMode>,
+  </StrictMode>
 )
+
+if (root.firstElementChild) hydrateRoot(root, app)
+else createRoot(root).render(app)

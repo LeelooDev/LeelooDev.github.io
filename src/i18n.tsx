@@ -109,8 +109,8 @@ const MESSAGES = {
 
   projectsTitle: { zh: '项目', en: 'Projects' },
   projectsSub: {
-    zh: '精选作品 — 医疗影像、健康平台与实时协同系统。',
-    en: 'Selected work — medical imaging, health platforms and real-time collaboration systems.',
+    zh: '从 2017 年的第一款 App 开始，记录我的 iOS 开发经历。',
+    en: 'My work as an iOS developer, starting with my first app in 2017.',
   },
   viewDetail: { zh: '查看详情 →', en: 'View detail →' },
   allProjects: { zh: '← 全部项目', en: '← All projects' },

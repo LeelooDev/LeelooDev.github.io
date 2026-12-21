@@ -1,10 +1,10 @@
 {
   "name": "MacOazo",
-  "title": "",
+  "title": "iOS Developer",
   "avatarUrl": "",
   "location": "",
   "headline": "",
-  "bio": "",
+  "bio": "I started developing iOS apps in 2017 with a cross-border shopping app. From those first product lists and shopping carts to the interfaces I build in SwiftUI today, one question keeps me curious. When someone taps once, what else on the screen should change?",
   "philosophy": "",
   "contacts": [
     {
@@ -18,7 +18,39 @@
       "url": "https://github.com/LeelooDev"
     }
   ],
-  "projects": [],
+  "projects": [
+    {
+      "name": "Overseas · Shopping",
+      "role": "iOS Developer",
+      "period": "2017",
+      "tech": [
+        "Objective-C",
+        "UIKit"
+      ],
+      "link": "",
+      "coverUrl": "/images/overseas.webp",
+      "coverCaption": "Overseas is a working name. The screens are concept mockups.",
+      "description": "Overview: My first commercial iOS app. I worked on browsing products on the home screen and managing selections in the shopping cart.\n01  My first iOS app: In 2017 I started working on a cross-border shopping app. A shopper could pick an item on the home screen, choose a variant and add it to the cart. My job was to carry those choices from screen to screen.\n02  Shopping flow:\n· Browse photos and prices and open the matching product.\n· Carry the selected variant and quantity into the cart.\n· Review the items and adjust the shopping list.\n03  Cell reuse today: When a cell is reused, I would cancel its old image request, reset the placeholder and check the product ID before displaying the result. That last check keeps a late response from replacing the correct photo.\n04  Size availability: Imagine the orange shoe is only available in size 40 and the white one in 41. I would derive valid choices from in-stock SKUs. Switching from white to orange should clear size 41 and prompt the shopper to choose again.\n05  Two quick taps: A late response for quantity two could overwrite a more recent selection of three. I would serialize writes per item and track the requested quantity separately, reconciling it with the server if a request fails.\nHighlight: Building a cart taught me to follow a tap through the entire interface. Removing the last item changes the badge, the total and the checkout button too."
+    },
+    {
+      "name": "CareChat · Online Visits",
+      "period": "2018",
+      "role": "iOS Developer",
+      "tech": [
+        "Objective-C",
+        "UIKit",
+        "AFNetworking",
+        "SocketRocket",
+        "FMDB",
+        "APNs",
+        "XCTest"
+      ],
+      "link": "",
+      "coverUrl": "/images/carechat.webp",
+      "coverCaption": "CareChat is a working name. This first-person reconstruction illustrates possible responsibilities, technology choices and acceptance scenarios.",
+      "description": "Overview: In 2018 I worked on an iOS consultation app. This case study follows a single photo from the initial product decision through release review.\n01  Project scope: Patients might write after work and get a reply the next morning. The product manager proposed asynchronous visits so neither person had to wait online.\n· I mapped five steps on iOS. Find a doctor, submit intake details, wait for acceptance, exchange messages and review the visit. We deferred video and payments.\n· I estimated the client work and flagged three dependencies to validate with the backend team before scheduling development. These were uploads, message sync and notification routing.\n02  Design review: I walked through the prototype with product and design. What would a patient see after leaving the screen before a photo was acknowledged?\n· Product and I defined when patients could edit intake details, send messages or only read the thread. If a visit closed mid-draft, the text remained available to copy.\n· Design and I mapped upload progress, pending confirmation, successful delivery and retry to a single bubble.\n· I documented each state, trigger and expected result so backend engineers could check API fields and QA could prepare cases.\n03  iOS implementation: I prototyped the screens with fixtures before connecting uploads, chat and history. Uploading a photo gave us an attachment ID. The message still needed its own acknowledgment.\n· Objective-C and UIKit powered the patient app. Reusable UITableView cells handled text, images and system events. A new message indicator preserved the reading position.\n· AFNetworking handled intake forms, image uploads and paginated history. SocketRocket carried the attachment ID over WebSocket and returned an acknowledgment for the bubble.\n· FMDB stored messages in SQLite by account and visit. I displayed local history first and fetched missing messages from the last sync cursor.\n· APNs alerted patients to replies. The app checked the active account and visit before opening the first unread message.\n04  Backend investigation: I disconnected the phone just after sending a photo. The patient saw a failure, but one retry put two photos in the clinician’s thread.\n· I shared a test conversation ID, timestamps and both send attempts. The backend logs showed that the first write succeeded. Its acknowledgment was lost and the retry had a new identifier.\n· We agreed to reuse clientMsgId across retries. The server deduplicated by sender, thread and clientMsgId, returning the original messageId and sequence number.\n· I merged acknowledgments and recovered history into the same bubble. We compared counts on both devices and the server after lost acknowledgments, rapid retries and a fresh sign-in.\n05  QA and release review: I used XCTest for deduplication, state transitions and history merging, then ran a full visit on two devices.\n· I shared a TestFlight build with release notes, test accounts and network reproduction steps. Each fix referenced its build number and regression scope.\n· At product acceptance we checked that retries yielded one photo, both histories agreed, notifications opened the correct visit and closed threads were read-only.\n· Product, backend, QA and I reviewed regression results, known issues and API compatibility. Duplicate messages or crossed conversations blocked submission. The final steps were archiving the approved build, checking its version and submitting it for App Store review."
+    }
+  ],
   "skills": [],
   "experience": [],
   "education": [],

@@ -34,9 +34,9 @@ export function ProjectsPage() {
                       <ProjectCover project={project} index={index} />
                     )}
                   </div>
-                  <div className="project-card-body" style={{ padding: '24px 26px 26px' }}>
+                  <div className="project-card-body">
                     <div className="project-card-head">
-                      <div className="project-card-name" style={{ fontSize: 19 }}>{project.name}</div>
+                      <div className="project-card-name">{project.name}</div>
                       {project.period ? <span className="project-pill">{project.period}</span> : null}
                     </div>
                     <div className="project-card-desc project-card-desc-clamp" style={{ marginBottom: 16 }}>
@@ -48,7 +48,7 @@ export function ProjectsPage() {
                       style={{ borderTop: '1px solid var(--border)', paddingTop: 16 }}
                     >
                       <span style={{ fontSize: 12, color: 'var(--text3)' }}>
-                        {[project.role, project.period].filter(Boolean).join(' · ')}
+                        {project.role}
                       </span>
                       <span className="project-link">{t('viewDetail')}</span>
                     </div>

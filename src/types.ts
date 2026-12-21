@@ -74,6 +74,7 @@ export interface ProfileContact {
 }
 
 export interface ProfileProject {
+  coverCaption?: string
   name: string
   role: string
   period: string
