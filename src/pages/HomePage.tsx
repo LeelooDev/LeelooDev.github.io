@@ -199,7 +199,7 @@ export function HomePage() {
             <Link className="n-announce-link" to={`/posts/${featured.slug}`}>
               <span className="n-announce-main">{featured.title}</span>
               <span className="n-announce-sub">
-                {lang === 'zh' ? '阅读拆解' : 'Read Breakdown'} <ChevronRight size={13} />
+                {lang === 'zh' ? '阅读全文' : 'Read Post'} <ChevronRight size={13} />
               </span>
             </Link>
           </div>
@@ -221,33 +221,33 @@ export function HomePage() {
               <h1 id="home-hero-title" className="n-hero-h1">
                 {lang === 'zh' ? (
                   <>
-                    可控数字人。
+                    代码、设计与 AI。
                     <br />
-                    为 AI 时代而生。
+                    记录真实构建。
                   </>
                 ) : (
                   <>
-                    Digital Humans.
+                    Code, Design &amp; AI.
                     <br />
-                    Built for the AI era.
+                    Notes from building.
                   </>
                 )}
               </h1>
               <p className="n-hero-lead">
                 {lang === 'zh'
-                  ? '基于 ComfyUI 与 MiniMaxH3 的电影级数字人管线：从多参考换装定妆到 4K 实拍质感视频，用工程确定性取代抽卡运气。'
-                  : 'A cinema-grade digital human pipeline on ComfyUI & MiniMaxH3—turning multi-reference identity lock into deterministic 4K video.'}
+                  ? 'MacOazo 的个人站点——沉淀 iOS 工程实践、AI 工作流与前沿技术阅读，记录从想法到交付的每一步。'
+                  : 'MacOazo’s personal site—notes on iOS engineering, AI workflows, and frontier tech, from early ideas to shipped products.'}
               </p>
               <div className="n-cta-row">
                 <span className="n-btn-frame is-primary">
-                  <Link className="btn-primary" to={featured ? `/posts/${featured.slug}` : '/articles'}>
-                    {lang === 'zh' ? '阅读全流程拆解' : 'READ THE PIPELINE'}
+                  <Link className="btn-primary" to="/articles">
+                    {lang === 'zh' ? '浏览文章' : 'READ ARTICLES'}
                   </Link>
                 </span>
                 <span className="n-btn-frame">
-                  <a className="btn-outline" href="#workflow-grid">
-                    {lang === 'zh' ? '探索 9 套工作流' : 'EXPLORE WORKFLOWS'}
-                  </a>
+                  <Link className="btn-outline" to="/projects">
+                    {lang === 'zh' ? '查看项目' : 'VIEW PROJECTS'}
+                  </Link>
                 </span>
               </div>
             </div>
