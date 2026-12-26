@@ -1,13 +1,22 @@
 # MacOazo
 
-个人博客，纯静态站，托管在 GitHub Pages 上。React 19 + Vite 7，构建时把 Markdown 预渲染成
+个人博客，纯静态站，托管在 Cloudflare Workers（`blog.macoazo.top`）上。React 19 + Vite 7，构建时把 Markdown 预渲染成
 带正文的 HTML，所以直接打开文章链接、搜索引擎抓取和分享预览都拿得到完整内容。
 
 ## 发布一篇文章
 
 1. 在 `content/posts/` 下新建 `<slug>.md`
-2. `git commit && git push`
-3. GitHub Actions 自动构建并发布，约两分钟后上线
+2. 添加封面等资源并提交到 `master`：`git commit && git push`
+3. GitHub Actions 执行 `.github/workflows/deploy-cloudflare.yml`，构建、预渲染并发布到现有 Cloudflare `blog` Worker；上线前先查看 Actions 结果，确认部署和公开路由检查都成功。
+
+### 一次性配置自动部署
+
+- 在现有 Cloudflare `blog` Worker 的 Settings → Builds 中，创建仅用于此 Worker 的 external CI/CD API token。
+- 在 GitHub 仓库 Settings → Secrets and variables → Actions 中添加两个 Repository secrets：`CLOUDFLARE_API_TOKEN`（部署令牌）与 `CLOUDFLARE_ACCOUNT_ID`（所属账户 ID）。不要把令牌或其他凭据写进仓库或文章。
+- 配置后，可在 Actions → Deploy blog to Cloudflare Workers 中重新运行工作流，或使用 Run workflow（`master`）。若凭据缺失，构建可完成，但部署明确失败，不覆盖现有网站。
+- CI 只在 `master` 分支推送或手动运行时发布，使用锁定依赖和同一套 Cloudflare 构建/部署命令。不要同时启用另一个自动部署入口，以免重复发布。
+
+如需手动应急发布，先通过 Cloudflare CLI 安全登录，再执行 `pnpm deploy:cf`。
 
 没有数据库，没有后台，没有需要维护的服务。文件名就是文章地址：
 `content/posts/my-post.md` → `/posts/my-post`。
@@ -49,7 +58,7 @@ pnpm preview   # 预览构建产物
 ```
 
 `pnpm preview` 下直接输入 `/posts/xxx`（不带尾斜杠）会走 SPA 回退显示首页，这是 Vite 预览
-服务器的行为；GitHub Pages 上会正确跳到 `/posts/xxx/`。要在本地核对预渲染结果，请带尾斜杠。
+服务器的行为；Cloudflare Workers 采用 `auto-trailing-slash`，会正确跳到 `/posts/xxx/`。要在本地核对预渲染结果，请带尾斜杠。
 
 ## 构建管道
 
